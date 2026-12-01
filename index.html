@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR@Animateka — 27 nov — 06 dec 2026</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: '#EFECE6',
+            paperDark: '#E5E0D6',
+            ink: '#1C1C1B',
+            olive: '#516638',
+            mustard: '#C4A543',
+            teal: '#78A2AB',
+            pine: '#4A665B',
+            plum: '#634966',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tactile archival paper base & grain overlay */
+    body {
+      background-color: #EFECE6;
+      color: #1C1C1B;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise overlay matching animateka-2026_banner.png paper fiber texture */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Screenprint halftone dot texture for placeholder artworks */
+    .screenprint-weave {
+      background-image: radial-gradient(rgba(28, 28, 27, 0.22) 1px, transparent 0);
+      background-size: 4px 4px;
+    }
+
+    /* Ink stamp subtle distressed edge on main display title */
+    .ink-title {
+      letter-spacing: -0.04em;
+      text-shadow: 0.5px 0.5px 0px rgba(28, 28, 27, 0.25);
+    }
+
+    /* Tactile ink border and crisp offset shadow on cards */
+    .ink-card {
+      border: 1.5px solid #1C1C1B;
+      box-shadow: 3px 3px 0px #1C1C1B;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .ink-card {
+        box-shadow: 4px 4px 0px #1C1C1B;
+      }
+    }
+
+    @media (hover: hover) {
+      .ink-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px #1C1C1B;
+      }
+    }
+
+    .ink-btn {
+      border: 1.5px solid #1C1C1B;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .ink-btn:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#C7A548] selection:text-[#1C1C1B]">
+
+  <!-- Archival Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Main Header (Sticky only on tablet/desktop so mobile viewports retain full vertical screen real estate) -->
+  <header class="w-full border-b-[1.5px] border-[#1C1C1B] bg-[#EFECE6]/95 backdrop-blur-xs md:sticky md:top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-7">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3.5 sm:gap-4">
+        
+        <!-- Title & Programme Label -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
+            <span class="inline-block px-2 sm:px-2.5 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#1C1C1B] text-[#EFECE6] rounded-md">
+              Tekmovalni program
+            </span>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#1C1C1B]/75">
+              Competition Programme • 6 Works
+            </span>
+          </div>
+          <h1 class="ink-title text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#1C1C1B] leading-[1.05]">
+            VR@Animateka 2026
+          </h1>
+          <p class="mt-2 text-xs sm:text-sm leading-snug font-medium text-[#1C1C1B]/75 max-w-2xl">
+            VR@ANIMATEKA 2026 is a coproduction of <span class="font-semibold text-[#1C1C1B]">Društvo za oživljanje zgodbe 2 koluta</span> and <span class="font-semibold text-[#1C1C1B]">Cukrarna / MGML</span>.
+          </p>
+        </div>
+
+        <!-- Dates with Hand-Drawn SVG Connector matching animateka-2026_banner.png -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2 pt-1 lg:pt-0">
+          <div class="flex items-center gap-2 sm:gap-3 text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-[#1C1C1B] select-none">
+            <span class="whitespace-nowrap">27 nov</span>
+            <!-- Hand-drawn charcoal crayon/ink connector stroke -->
+            <svg class="w-12 sm:w-20 md:w-24 h-4 text-[#1C1C1B] shrink-0" viewBox="0 0 120 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 8.5C18 6.8 34 9.8 52 8.2C70 6.6 88 9.4 104 7.9C110 7.4 115 8.3 118 8.1" stroke="#1C1C1B" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M4 9.5C24 8.2 44 10.5 64 8.9C84 7.3 102 9.2 116 8.6" stroke="#1C1C1B" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+            </svg>
+            <span class="whitespace-nowrap">06 dec 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Gallery Grid -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12">
+
+    <!-- Curatorial Overview / Programme Introduction Section -->
+    <section
+      aria-labelledby="curatorialHeading"
+      class="mb-8 sm:mb-12 rounded-2xl border-[1.5px] border-[#1C1C1B] bg-[#E5E0D6]/55 p-4 sm:p-6 lg:p-8 shadow-[3px_3px_0px_#1C1C1B] sm:shadow-[4px_4px_0px_#1C1C1B]"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-4 border-b border-[#1C1C1B]/20">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#1C1C1B]/65 block mb-1">
+            Curatorial Statement • Tekmovalni program
+          </span>
+          <h2 id="curatorialHeading" class="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight text-[#1C1C1B] leading-snug">
+            VR@Animateka 2026 — Competition Programme / Tekmovalni program
+          </h2>
+        </div>
+
+        <button
+          id="toggleCuratorialBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="curatorialBody"
+          class="ink-btn w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold bg-[#EFECE6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] flex items-center justify-center sm:justify-start gap-2 cursor-pointer shrink-0"
+        >
+          <span id="curatorialToggleText">Expand Text</span>
+          <svg id="curatorialChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="curatorialBody" class="hidden mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 text-sm sm:text-[15px] leading-relaxed text-[#1C1C1B]/90">
+        <div class="space-y-4">
+          <p>
+            This VR competition invites audiences into six animated worlds where stories are not only watched but experienced. Using virtual reality, interaction, movement and sound, the selected works explore how people understand themselves, remember the past and connect with others.
+          </p>
+          <p>
+            In <strong class="font-bold text-[#1C1C1B]">Cycle</strong>, bodies and images move through an endless space of repetition, inviting us to think about rhythm, time and the patterns that shape our lives. <strong class="font-bold text-[#1C1C1B]">Lesbian Simulator</strong> places the audience inside the experience of a lesbian girl, opening a conversation about identity, love, visibility and discrimination. In <strong class="font-bold text-[#1C1C1B]">Lúcido</strong>, dreams become a shared space where love, loss, escapism and chosen family meet.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <p>
+            The programme also explores transformation and alienation. <strong class="font-bold text-[#1C1C1B]">Being Gregor</strong>, inspired by Franz Kafka’s <em>The Metamorphosis</em>, allows visitors to experience Gregor Samsa’s changing body and growing isolation from within. <strong class="font-bold text-[#1C1C1B]">Less Than 5gr of Saffron</strong> begins with the simple act of preparing a familiar dish, but taste and smell bring a painful memory of home and loss to the surface. Finally, in <strong class="font-bold text-[#1C1C1B]">Sunset Motel</strong>, the audience arrives at a motel where the room is not yet ready. The lobby and pool become a space of waiting, observation and fleeting encounters. Through this quiet, liminal environment, the work invites reflection on transience, presence and the moments between arrival and departure.
+          </p>
+          <p>
+            The programme offers an opportunity to discuss animation beyond the traditional screen: how stories can be interactive, how virtual spaces influence emotions, and how technology can help us experience perspectives different from our own. Reflect on identity, empathy, memory, migration, family and the ways artists transform personal experiences into shared worlds.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3.5 border-t border-[#1C1C1B]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#1C1C1B]/75">
+        <p class="font-semibold text-[#1C1C1B]">
+          VR@ANIMATEKA 2026 is a coproduction of Društvo za oživljanje zgodbe 2 koluta and Cukrarna / MGML.
+        </p>
+        <span class="font-mono text-[11px] uppercase tracking-wider">6 Selected Works</span>
+      </div>
+    </section>
+    
+    <!-- Section Intro Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7 pb-3 border-b border-[#1C1C1B]/25">
+      <div class="flex items-center gap-3">
+        <!-- Small decorative character eyes motif inspired by banner -->
+        <svg class="w-9 h-5 shrink-0" viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="13" cy="12" r="9.5" fill="#FFFFFF" stroke="#1C1C1B" stroke-width="2.2"/>
+          <circle cx="14.5" cy="12" r="4" fill="#1C1C1B"/>
+          <circle cx="30" cy="12" r="9.5" fill="#FFFFFF" stroke="#1C1C1B" stroke-width="2.2"/>
+          <circle cx="28.5" cy="12" r="4" fill="#1C1C1B"/>
+        </svg>
+        <p class="text-sm sm:text-base font-semibold text-[#1C1C1B]">
+          Official VR Competition Selection <span class="font-normal text-[#1C1C1B]/75">(Tekmovalni program)</span>
+        </p>
+      </div>
+
+      <!-- Palette Swatch Legend from Banner -->
+      <div class="flex items-center gap-2 text-xs font-medium text-[#1C1C1B]/75">
+        <span>Festival Palette:</span>
+        <span class="w-3.5 h-3.5 rounded-full border border-[#1C1C1B] bg-[#516638]" title="Olive Green"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-[#1C1C1B] bg-[#C4A543]" title="Ochre Yellow"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-[#1C1C1B] bg-[#78A2AB]" title="Muted Cyan"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-[#1C1C1B] bg-[#4A665B]" title="Slate Green"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-[#1C1C1B] bg-[#634966]" title="Plum Purple"></span>
+      </div>
+    </div>
+
+    <!-- 3-Column Desktop / 2-Column Tablet / 1-Column Mobile CSS Grid -->
+    <section
+      id="projectsGrid"
+      aria-label="VR@Animateka Competitive Projects"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8"
+    >
+      <!-- Cards are rendered dynamically from the PROJECTS array below -->
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t-[1.5px] border-[#1C1C1B] bg-[#E5E0D6]/60 mt-10 sm:mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-[#1C1C1B]/80">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-center md:text-left">
+        <span class="font-bold text-[#1C1C1B]">VR@Animateka 2026 • 27 nov — 06 dec 2026</span>
+        <span class="hidden sm:inline">•</span>
+        <span>Coproduction of Društvo za oživljanje zgodbe 2 koluta and Cukrarna / MGML.</span>
+      </div>
+      <p class="text-center md:text-right font-medium text-[#1C1C1B]/75">
+        International Animated Film Festival Animateka
+      </p>
+    </div>
+  </footer>
+
+  <!-- Video / VR Screening Modal -->
+  <div
+    id="videoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-6 bg-[#1C1C1B]/85 backdrop-blur-xs overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProjectTitle"
+  >
+    <div
+      id="modalContent"
+      class="relative w-full max-w-4xl my-auto bg-[#EFECE6] border-2 border-[#1C1C1B] rounded-xl sm:rounded-2xl shadow-[4px_4px_0px_#1C1C1B] sm:shadow-[8px_8px_0px_#1C1C1B] overflow-hidden"
+    >
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between gap-2 px-3.5 sm:px-5 py-3 sm:py-4 border-b-[1.5px] border-[#1C1C1B] bg-[#E5E0D6]">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <span
+            id="modalModeBadge"
+            class="px-2 sm:px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold uppercase tracking-wider border border-[#1C1C1B] shrink-0"
+          >
+            TRAILER
+          </span>
+          <h2 id="modalProjectTitle" class="text-base sm:text-xl font-extrabold text-[#1C1C1B] truncate">
+            Project Title
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="closeModalBtn"
+            type="button"
+            class="ink-btn min-w-[40px] min-h-[40px] p-2 rounded-lg bg-[#EFECE6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] flex items-center justify-center cursor-pointer"
+            aria-label="Close video modal"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 16:9 Video Viewport -->
+      <div class="relative aspect-video w-full max-h-[65vh] bg-[#1C1C1B] text-[#EFECE6] flex flex-col items-center justify-center overflow-hidden">
+        <!-- Dynamic artwork backdrop inside player -->
+        <div id="modalPlayerBackdrop" class="absolute inset-0 opacity-30 pointer-events-none"></div>
+        <div class="absolute inset-0 screenprint-weave opacity-25 pointer-events-none"></div>
+
+        <!-- Real Video / Google Drive Preview Iframe mount target -->
+        <div id="modalRealMediaContainer" class="hidden absolute inset-0 w-full h-full z-20 bg-[#1C1C1B]"></div>
+      </div>
+
+      <!-- Modal Footer Info -->
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#EFECE6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#1C1C1B] leading-snug">
+          <span class="font-bold" id="modalFooterDirector">Director</span>
+          <span class="text-[#1C1C1B]/70" id="modalFooterDetails"> • Details</span>
+        </div>
+
+        <button
+          id="modalBottomCloseBtn"
+          type="button"
+          class="ink-btn w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#E5E0D6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] text-xs font-bold flex items-center justify-center cursor-pointer shrink-0"
+        >
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    /**
+     * ============================================================================
+     * VR@ANIMATEKA 2026 — COMPETITIVE PROGRAMME DATA (TEKMOVALNI PROGRAM)
+     * ============================================================================
+     * - `stillId`: Google Drive file ID for the 16:9 still image. Loaded via
+     *   `https://drive.google.com/thumbnail?id=FILE_ID&sz=w1200` with automatic
+     *   fallback to `https://lh3.googleusercontent.com/d/FILE_ID` and finally
+     *   the bespoke tactile SVG canvas if Drive access is restricted.
+     * - `trailerId` / `trailerUrl`: Embedded via Google Drive `/preview` iframe
+     *   plus a direct external link in the cinema modal.
+     * - `fullVideoUrl`: Replace `null` with a Google Drive URL, Vimeo/YouTube URL,
+     *   or direct MP4 link once full festival screeners are ready.
+     */
+    const PROJECTS = [
+      {
+        id: "cycle",
+        index: "01",
+        title: "Cycle",
+        directors: "Matunda Groenendijk, Amit Palgi",
+        production: "Independent",
+        originEnglish: "The Netherlands",
+        year: "2026",
+        runtime: "15’",
+        synopsis:
+          "Cycle begins with three words. You arrange them into a poem, and the journey unfolds. In an endless virtual space where dance and image intertwine, time loops, bodies echo, and life repeats. Cycle invites you to feel your own rhythm—and the cycles that shape it.",
+        accentColor: "#C4A543", // Ochre Yellow
+        secondaryColor: "#516638", // Olive Green
+        artworkVariant: "cycle",
+        stillId: "18AizLspLHNqKgM3f1FQrkrl5ORUX3CX9",
+        trailerId: "115qHgWbB6Xhy7wtqf1UyHNmd7ljUbsI5",
+        trailerUrl: "https://drive.google.com/file/d/115qHgWbB6Xhy7wtqf1UyHNmd7ljUbsI5/view?usp=sharing",
+        fullVideoUrl: null // Drop full screener URL here when available
+      },
+      {
+        id: "lesbian-simulator",
+        index: "02",
+        title: "Lesbian Simulator",
+        directors: "Iris van der Meule",
+        production: "Studio Biarritz",
+        originEnglish: "The Netherlands",
+        year: "2025",
+        runtime: "40’",
+        synopsis:
+          "Lesbian Simulator is an interactive virtual reality artwork and video game that immerses the user in the experiences of a lesbian girl. It’s an ode to sexual orientation and love with a serious issue: the discrimination that lesbians still face today.",
+        accentColor: "#634966", // Plum Purple
+        secondaryColor: "#C4A543", // Ochre Yellow
+        artworkVariant: "simulator",
+        stillId: "159adjt-guS4EunHUXabCoPG10SnlT7TR",
+        trailerId: "1RWCooob6wrgFSe9Ys1KyEZkIlJJ6GpmL",
+        trailerUrl: "https://drive.google.com/file/d/1RWCooob6wrgFSe9Ys1KyEZkIlJJ6GpmL/view?usp=sharing",
+        fullVideoUrl: null // Drop full screener URL here when available
+      },
+      {
+        id: "lucido",
+        index: "03",
+        title: "Lúcido",
+        directors: "Vier",
+        production: "COLA Animation",
+        originEnglish: "Portugal",
+        year: "2026",
+        runtime: "20’",
+        synopsis:
+          "Gil learns to control his dreams with the help of his boyfriend. A shifting immersive work exploring lucidity, escapism, loss and chosen family.",
+        accentColor: "#4A665B", // Slate Green
+        secondaryColor: "#78A2AB", // Muted Cyan
+        artworkVariant: "lucido",
+        stillId: "1fsfzLnI0u9JS59CP-OCCgra8tB8KtouQ",
+        trailerId: "13jJCipFBCITzM78p2-RYSSalzlfPTT4j",
+        trailerUrl: "https://drive.google.com/file/d/13jJCipFBCITzM78p2-RYSSalzlfPTT4j/view?usp=sharing",
+        fullVideoUrl: null // Drop full screener URL here when available
+      },
+      {
+        id: "less-than-5gr-of-saffron",
+        index: "04",
+        title: "Less Than 5gr of Saffron",
+        directors: "Négar Motevalymeidanshah",
+        production: "Ten2Ten Films, Atlas V, iNK Stories",
+        originEnglish: "France",
+        year: "2025",
+        runtime: "7’",
+        synopsis:
+          "Golnaz, a 23-year-old immigrant Iranian girl, tries to cope with her new life in Germany. She finds a pack of saffron that reminds her of home. Golnaz cooks some rice to add saffron, a heartwarming dish from her past, but she didn’t expect that this moment would bring her back into the most traumatic events of her life.",
+        accentColor: "#78A2AB", // Muted Cyan
+        secondaryColor: "#C4A543", // Ochre Yellow
+        artworkVariant: "saffron",
+        stillId: "1LoM-p9VxLxL7jlgBhdZgHh241cC1eXtV",
+        trailerId: "1qS6Ur2LFKAKtwb0mPpDNgn_mCY9cbrlx",
+        trailerUrl: "https://drive.google.com/file/d/1qS6Ur2LFKAKtwb0mPpDNgn_mCY9cbrlx/view?usp=sharing",
+        fullVideoUrl: null // Drop full screener URL here when available
+      },
+      {
+        id: "being-gregor",
+        index: "05",
+        title: "Being Gregor",
+        directors: "Camiel Schouwenaar",
+        production: "Happy Ship, Martin Venema, INVR.SPACE",
+        originEnglish: "The Netherlands, Germany",
+        year: "2026",
+        runtime: "20’",
+        synopsis:
+          "Being Gregor is an immersive VR experience inspired by Franz Kafka’s The Metamorphosis. Live through Gregor Samsa’s transformation into an insect and experience his growing isolation as his family turns away from him. Kafka imagined it. Now you get the chance to experience it.",
+        accentColor: "#516638", // Olive Green
+        secondaryColor: "#634966", // Plum Purple
+        artworkVariant: "gregor",
+        stillId: "1aNgCAURu20hrJaG30S1t3WOv_uKccZcP",
+        trailerId: "1v9s8uODCQXONibmtQ-GvWgPxpGv4wmAF",
+        trailerUrl: "https://drive.google.com/file/d/1v9s8uODCQXONibmtQ-GvWgPxpGv4wmAF/view?usp=sharing",
+        fullVideoUrl: null // Drop full screener URL here when available
+      },
+      {
+        id: "sunset-motel",
+        index: "06",
+        title: "Sunset Motel",
+        directors: "Gilles Jobin",
+        production: "Nadasdy Film, Cie Gilles Jobin",
+        originEnglish: "Switzerland",
+        year: "2026",
+        runtime: "22’",
+        synopsis:
+          "Welcome to Sunset Motel. Your room is not ready. Hang around in the lobby or by the pool until your turn comes. Don’t pay attention to our guests; they are only passing by—we all are. They will be leaving shortly…",
+        accentColor: "#516638", // Olive Green
+        secondaryColor: "#C4A543", // Ochre Yellow
+        artworkVariant: "motel",
+        stillId: "1E_jdAfC0e1HmZKnB6cP2F74iHul-beid",
+        trailerId: "1suy-jOuoxoFxub8KyZIfbY1sYQJW4ZbT",
+        trailerUrl: "https://drive.google.com/file/d/1suy-jOuoxoFxub8KyZIfbY1sYQJW4ZbT/view?usp=sharing",
+        fullVideoUrl: null // Drop full screener URL here when available
+      }
+    ];
+
+    /**
+     * Multi-stage image error handler for Google Drive stills:
+     * 1. Primary: https://drive.google.com/thumbnail?id=FILE_ID&sz=w1200
+     * 2. Fallback: https://lh3.googleusercontent.com/d/FILE_ID
+     * 3. Final Fallback: Bespoke tactile screenprint SVG illustration
+     */
+    window.handleStillFallback = function (imgEl, fileId) {
+      const stage = imgEl.getAttribute("data-fallback-stage") || "0";
+      if (stage === "0" && fileId) {
+        imgEl.setAttribute("data-fallback-stage", "1");
+        imgEl.src = `https://lh3.googleusercontent.com/d/${fileId}`;
+      } else {
+        imgEl.style.display = "none";
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.classList.remove("hidden");
+        }
+      }
+    };
+
+    /**
+     * Generates bespoke, tactile screenprinted SVG fallback illustrations
+     * echoing the organic gouache & fabric-weave aesthetic of animateka-2026_banner.png.
+     */
+    function generateBespokePlaceholderSVG(project) {
+      const c1 = project.accentColor || "#516638";
+      const c2 = project.secondaryColor || "#C4A543";
+      const patternId = `weave-${project.id}`;
+
+      const variants = {
+        cycle: `
+          <circle cx="200" cy="112" r="78" fill="none" stroke="${c1}" stroke-width="14" opacity="0.85"/>
+          <circle cx="200" cy="112" r="52" fill="none" stroke="${c2}" stroke-width="10" stroke-dasharray="18 10"/>
+          <circle cx="200" cy="112" r="26" fill="${c1}"/>
+          <path d="M122 112C122 68 157 34 200 34" stroke="#1C1C1B" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M278 112C278 156 243 190 200 190" stroke="#1C1C1B" stroke-width="3" stroke-linecap="round" fill="none"/>
+        `,
+        simulator: `
+          <rect x="65" y="42" width="135" height="140" rx="68" fill="${c1}" stroke="#1C1C1B" stroke-width="3"/>
+          <rect x="200" y="42" width="135" height="140" rx="68" fill="${c2}" stroke="#1C1C1B" stroke-width="3" opacity="0.9"/>
+          <circle cx="175" cy="105" r="14" fill="#EFECE6" stroke="#1C1C1B" stroke-width="2.5"/>
+          <circle cx="177" cy="105" r="5.5" fill="#1C1C1B"/>
+          <circle cx="225" cy="105" r="14" fill="#EFECE6" stroke="#1C1C1B" stroke-width="2.5"/>
+          <circle cx="223" cy="105" r="5.5" fill="#1C1C1B"/>
+        `,
+        lucido: `
+          <path d="M40 185C75 110 135 70 200 95C265 120 315 65 360 40L360 225L40 225Z" fill="${c1}" stroke="#1C1C1B" stroke-width="3"/>
+          <circle cx="265" cy="68" r="32" fill="${c2}" stroke="#1C1C1B" stroke-width="2.5"/>
+          <path d="M85 155Q150 115 215 155T345 145" fill="none" stroke="#EFECE6" stroke-width="3" stroke-linecap="round"/>
+        `,
+        saffron: `
+          <path d="M120 185C120 135 280 135 280 185Z" fill="${c1}" stroke="#1C1C1B" stroke-width="3"/>
+          <path d="M185 138C172 95 145 72 135 45" fill="none" stroke="${c2}" stroke-width="6" stroke-linecap="round"/>
+          <path d="M200 135C200 88 205 62 212 36" fill="none" stroke="${c2}" stroke-width="6" stroke-linecap="round"/>
+          <path d="M215 138C232 98 256 76 268 52" fill="none" stroke="${c2}" stroke-width="6" stroke-linecap="round"/>
+        `,
+        gregor: `
+          <ellipse cx="200" cy="122" rx="84" ry="56" fill="${c1}" stroke="#1C1C1B" stroke-width="3"/>
+          <path d="M145 80L108 46M175 70L155 32M225 70L245 32M255 80L292 46" stroke="#1C1C1B" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M145 164L108 196M175 174L155 208M225 174L245 208M255 164L292 196" stroke="#1C1C1B" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="182" cy="112" r="12" fill="#EFECE6" stroke="#1C1C1B" stroke-width="2.5"/>
+          <circle cx="184" cy="112" r="4.5" fill="#1C1C1B"/>
+          <circle cx="218" cy="112" r="12" fill="#EFECE6" stroke="#1C1C1B" stroke-width="2.5"/>
+          <circle cx="216" cy="112" r="4.5" fill="#1C1C1B"/>
+        `,
+        motel: `
+          <rect x="75" y="58" width="250" height="92" rx="10" fill="${c1}" stroke="#1C1C1B" stroke-width="3"/>
+          <rect x="96" y="76" width="54" height="44" rx="4" fill="${c2}" stroke="#1C1C1B" stroke-width="2.5"/>
+          <rect x="173" y="76" width="54" height="44" rx="4" fill="#EFECE6" stroke="#1C1C1B" stroke-width="2.5"/>
+          <rect x="250" y="76" width="54" height="44" rx="4" fill="${c2}" stroke="#1C1C1B" stroke-width="2.5"/>
+          <rect x="40" y="150" width="320" height="55" fill="#78A2AB" stroke="#1C1C1B" stroke-width="3"/>
+        `
+      };
+
+      const artwork = variants[project.artworkVariant] || variants.cycle;
+
+      return `
+        <svg viewBox="0 0 400 225" class="w-full h-full block bg-[#E5E0D6]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${project.title}">
+          <defs>
+            <pattern id="${patternId}" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#1C1C1B" fill-opacity="0.16"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="225" fill="#E5E0D6"/>
+          ${artwork}
+          <rect width="400" height="225" fill="url(#${patternId})"/>
+        </svg>
+      `;
+    }
+
+    // State management
+    let curatorialExpanded = false;
+    let activeModalProject = null;
+
+    // DOM References
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    const toggleCuratorialBtn = document.getElementById("toggleCuratorialBtn");
+    const curatorialBody = document.getElementById("curatorialBody");
+    const curatorialToggleText = document.getElementById("curatorialToggleText");
+    const curatorialChevron = document.getElementById("curatorialChevron");
+
+    const videoModal = document.getElementById("videoModal");
+    const modalModeBadge = document.getElementById("modalModeBadge");
+    const modalProjectTitle = document.getElementById("modalProjectTitle");
+    const modalPlayerBackdrop = document.getElementById("modalPlayerBackdrop");
+    const modalRealMediaContainer = document.getElementById("modalRealMediaContainer");
+    const modalFooterDirector = document.getElementById("modalFooterDirector");
+    const modalFooterDetails = document.getElementById("modalFooterDetails");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalBottomCloseBtn = document.getElementById("modalBottomCloseBtn");
+
+    /**
+     * Renders all 6 competitive projects into the responsive gallery grid.
+     */
+    function renderProjectsGrid() {
+      projectsGrid.innerHTML = PROJECTS.map((project) => {
+        const primaryStillUrl = `https://drive.google.com/thumbnail?id=${project.stillId}&sz=w1200`;
+
+        return `
+          <article class="ink-card rounded-2xl bg-[#EFECE6] overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- 16:9 Still Image Container -->
+              <div
+                data-action="open-video"
+                data-project-id="${project.id}"
+                data-mode="trailer"
+                role="button"
+                tabindex="0"
+                aria-label="Play trailer for ${project.title}"
+                class="group relative aspect-video w-full bg-[#E5E0D6] border-b-[1.5px] border-[#1C1C1B] overflow-hidden cursor-pointer"
+              >
+                <img
+                  src="${primaryStillUrl}"
+                  alt="${project.title} — ${project.directors}"
+                  loading="lazy"
+                  data-fallback-stage="0"
+                  onerror="window.handleStillFallback(this, '${project.stillId}')"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+
+                <!-- Bespoke SVG Fallback (Revealed only if Google Drive thumbnail is inaccessible) -->
+                <div class="hidden w-full h-full">
+                  ${generateBespokePlaceholderSVG(project)}
+                </div>
+
+                <!-- Top-left index & runtime pill -->
+                <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+                  <span
+                    class="px-2 py-0.5 rounded-md text-xs font-black border border-[#1C1C1B] text-[#EFECE6] shadow-xs"
+                    style="background-color: ${project.accentColor};"
+                  >
+                    ${project.index}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[#EFECE6]/95 border border-[#1C1C1B] text-[#1C1C1B]">
+                    ${project.runtime}
+                  </span>
+                </div>
+
+                <!-- Touch/Hover Play Indicator (Always subtly visible on touch devices, pops on hover) -->
+                <div class="absolute inset-0 bg-[#1C1C1B]/10 sm:bg-[#1C1C1B]/0 sm:group-hover:bg-[#1C1C1B]/25 transition-colors flex items-center justify-center">
+                  <span class="opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-[#EFECE6]/95 border-[1.5px] border-[#1C1C1B] text-xs font-extrabold text-[#1C1C1B] shadow-[2px_2px_0px_#1C1C1B] sm:shadow-[3px_3px_0px_#1C1C1B] flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Play Trailer</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Metadata & Synopsis -->
+              <div class="p-4 sm:p-5 lg:p-6">
+                <div class="flex items-baseline justify-between gap-2 mb-1">
+                  <h3 class="text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-[#1C1C1B] leading-tight">
+                    ${project.title}
+                  </h3>
+                </div>
+
+                <p class="text-xs sm:text-sm font-bold text-[#1C1C1B] mb-0.5">
+                  ${project.directors}
+                </p>
+                <p class="text-[11px] sm:text-xs font-medium text-[#1C1C1B]/75 mb-3">
+                  ${project.production} • ${project.originEnglish}, ${project.year}
+                </p>
+
+                <p class="text-xs sm:text-sm leading-relaxed text-[#1C1C1B]/90">
+                  ${project.synopsis}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Action Footer -->
+            <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 pt-1">
+              <button
+                type="button"
+                data-action="open-video"
+                data-project-id="${project.id}"
+                data-mode="trailer"
+                class="ink-btn w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#1C1C1B] text-[#EFECE6] hover:bg-[#516638] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span>Watch Trailer</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Converts standard Google Drive share links into embeddable /preview URLs.
+     */
+    function buildEmbedUrl(url, driveId) {
+      if (driveId) {
+        return `https://drive.google.com/file/d/${driveId}/preview`;
+      }
+      if (!url) return null;
+      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      return url;
+    }
+
+    /**
+     * Opens the trailer screening modal.
+     */
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find((item) => item.id === projectId);
+      if (!project) return;
+
+      activeModalProject = project;
+
+      modalProjectTitle.textContent = project.title;
+      modalFooterDirector.textContent = project.directors;
+      modalFooterDetails.textContent = ` • ${project.production} (${project.originEnglish}, ${project.year}, ${project.runtime})`;
+      modalPlayerBackdrop.innerHTML = generateBespokePlaceholderSVG(project);
+
+      modalModeBadge.textContent = "TRAILER";
+      modalModeBadge.style.backgroundColor = project.accentColor;
+      modalModeBadge.style.color = "#EFECE6";
+
+      const embedSrc = buildEmbedUrl(project.trailerUrl, project.trailerId);
+      modalRealMediaContainer.classList.remove("hidden");
+      modalRealMediaContainer.innerHTML = `
+        <iframe
+          src="${embedSrc}"
+          title="${project.title} — Official Trailer"
+          class="w-full h-full border-0"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+        ></iframe>
+      `;
+
+      videoModal.classList.remove("hidden");
+      videoModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    /**
+     * Closes the video modal and stops iframe playback.
+     */
+    function closeProjectModal() {
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+      modalRealMediaContainer.innerHTML = "";
+      modalRealMediaContainer.classList.add("hidden");
+      document.body.style.overflow = "";
+      activeModalProject = null;
+    }
+
+    // Event Delegation for Project Grid Cards (Still image & Watch Trailer button)
+    projectsGrid.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-action='open-video']");
+      if (!trigger) return;
+
+      const projectId = trigger.getAttribute("data-project-id");
+      openProjectModal(projectId);
+    });
+
+    // Keyboard support for card still images
+    projectsGrid.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const trigger = event.target.closest("[data-action='open-video']");
+      if (!trigger || trigger.tagName === "BUTTON") return;
+
+      event.preventDefault();
+      const projectId = trigger.getAttribute("data-project-id");
+      openProjectModal(projectId);
+    });
+
+    // Modal Controls & Keyboard Accessibility
+    closeModalBtn.addEventListener("click", closeProjectModal);
+    modalBottomCloseBtn.addEventListener("click", closeProjectModal);
+
+    videoModal.addEventListener("click", (event) => {
+      if (event.target === videoModal) {
+        closeProjectModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !videoModal.classList.contains("hidden")) {
+        closeProjectModal();
+      }
+    });
+
+    // Collapsible Curatorial Overview Toggle (Collapsed by default)
+    toggleCuratorialBtn.addEventListener("click", () => {
+      curatorialExpanded = !curatorialExpanded;
+      curatorialBody.classList.toggle("hidden", !curatorialExpanded);
+      curatorialToggleText.textContent = curatorialExpanded ? "Collapse Text" : "Expand Text";
+      curatorialChevron.classList.toggle("rotate-180", curatorialExpanded);
+      toggleCuratorialBtn.setAttribute("aria-expanded", String(curatorialExpanded));
+    });
+
+    // Initial Render
+    renderProjectsGrid();
+  </script>
+</body>
+</html>
