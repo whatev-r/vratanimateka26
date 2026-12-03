@@ -291,10 +291,26 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Tablet-safe Modal Fullscreen / Cinema Toggle -->
+          <button
+            id="modalFullscreenBtn"
+            type="button"
+            class="ink-btn min-h-[42px] px-3 py-2 rounded-lg bg-[#EFECE6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+            aria-label="Expand video fullscreen"
+          >
+            <svg id="modalFsEnterIcon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            <svg id="modalFsExitIcon" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+            <span id="modalFsBtnText">Fullscreen</span>
+          </button>
+
           <button
             id="closeModalBtn"
             type="button"
-            class="ink-btn min-w-[40px] min-h-[40px] p-2 rounded-lg bg-[#EFECE6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] flex items-center justify-center cursor-pointer"
+            class="ink-btn min-w-[42px] min-h-[42px] p-2 rounded-lg bg-[#EFECE6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] flex items-center justify-center cursor-pointer"
             aria-label="Close video modal"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -304,30 +320,101 @@
         </div>
       </div>
 
-      <!-- 16:9 Video Viewport -->
-      <div class="relative aspect-video w-full max-h-[65vh] bg-[#1C1C1B] text-[#EFECE6] flex flex-col items-center justify-center overflow-hidden">
+      <!-- 16:9 Video Viewport (Controlled wrapper so Android Chrome never traps fullscreen inside the iframe) -->
+      <div id="modalVideoStage" class="relative aspect-video w-full max-h-[65vh] bg-[#1C1C1B] text-[#EFECE6] flex flex-col items-center justify-center overflow-hidden">
         <!-- Dynamic artwork backdrop inside player -->
         <div id="modalPlayerBackdrop" class="absolute inset-0 opacity-30 pointer-events-none"></div>
         <div class="absolute inset-0 screenprint-weave opacity-25 pointer-events-none"></div>
+
+        <!-- Always-accessible floating Exit Fullscreen button for Android / Tablet touchscreens -->
+        <div
+          id="floatingFullscreenControls"
+          class="hidden fixed top-4 right-4 left-4 z-50 items-center justify-between gap-2 pointer-events-none"
+        >
+          <div class="flex items-center gap-2 pointer-events-auto">
+            <button
+              id="floatingPrevTrailerBtn"
+              type="button"
+              class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-[#EFECE6] text-[#1C1C1B] border-2 border-[#1C1C1B] shadow-[4px_4px_0px_#1C1C1B] active:translate-y-0.5 text-sm font-black flex items-center gap-1.5 cursor-pointer"
+              aria-label="Previous trailer"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+              <span class="hidden sm:inline">Prev</span>
+            </button>
+            <button
+              id="floatingNextTrailerBtn"
+              type="button"
+              class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-[#EFECE6] text-[#1C1C1B] border-2 border-[#1C1C1B] shadow-[4px_4px_0px_#1C1C1B] active:translate-y-0.5 text-sm font-black flex items-center gap-1.5 cursor-pointer"
+              aria-label="Next trailer"
+            >
+              <span class="hidden sm:inline">Next</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            id="floatingExitFullscreenBtn"
+            type="button"
+            class="pointer-events-auto min-h-[48px] px-4 py-2.5 rounded-xl bg-[#EFECE6] text-[#1C1C1B] border-2 border-[#1C1C1B] shadow-[4px_4px_0px_#1C1C1B] active:translate-y-0.5 text-sm font-black flex items-center gap-2 cursor-pointer"
+            aria-label="Exit fullscreen video"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+            </svg>
+            <span>Exit Fullscreen</span>
+          </button>
+        </div>
 
         <!-- Real Video / Google Drive Preview Iframe mount target -->
         <div id="modalRealMediaContainer" class="hidden absolute inset-0 w-full h-full z-20 bg-[#1C1C1B]"></div>
       </div>
 
-      <!-- Modal Footer Info -->
-      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#EFECE6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm text-[#1C1C1B] leading-snug">
+      <!-- Modal Footer Info & Next / Prev Trailer Navigation -->
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#EFECE6] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#1C1C1B] leading-snug min-w-0">
           <span class="font-bold" id="modalFooterDirector">Director</span>
           <span class="text-[#1C1C1B]/70" id="modalFooterDetails"> • Details</span>
         </div>
 
-        <button
-          id="modalBottomCloseBtn"
-          type="button"
-          class="ink-btn w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#E5E0D6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] text-xs font-bold flex items-center justify-center cursor-pointer shrink-0"
-        >
-          Close Preview
-        </button>
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+          <!-- Previous Trailer Button -->
+          <button
+            id="modalPrevBtn"
+            type="button"
+            aria-label="Previous trailer"
+            class="ink-btn min-h-[42px] px-3 py-2 rounded-xl bg-[#EFECE6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span>Prev</span>
+          </button>
+
+          <!-- Next Trailer Button (with next film title preview) -->
+          <button
+            id="modalNextBtn"
+            type="button"
+            aria-label="Go to next trailer"
+            class="ink-btn min-h-[42px] px-3.5 py-2 rounded-xl bg-[#C4A543] text-[#1C1C1B] hover:bg-[#1C1C1B] hover:text-[#EFECE6] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#1C1C1B]"
+          >
+            <span id="modalNextBtnLabel">Next Trailer</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+
+          <button
+            id="modalBottomCloseBtn"
+            type="button"
+            class="ink-btn min-h-[42px] px-3.5 py-2 rounded-xl bg-[#E5E0D6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] text-xs font-bold flex items-center justify-center cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -556,6 +643,8 @@
     // State management
     let curatorialExpanded = false;
     let activeModalProject = null;
+    let isModalCinemaExpanded = false;
+    let isPageExpandedFallback = false;
 
     // DOM References
     const projectsGrid = document.getElementById("projectsGrid");
@@ -566,12 +655,26 @@
     const curatorialChevron = document.getElementById("curatorialChevron");
 
     const videoModal = document.getElementById("videoModal");
+    const modalContent = document.getElementById("modalContent");
+    const modalVideoStage = document.getElementById("modalVideoStage");
+    const modalFullscreenBtn = document.getElementById("modalFullscreenBtn");
+    const modalFsEnterIcon = document.getElementById("modalFsEnterIcon");
+    const modalFsExitIcon = document.getElementById("modalFsExitIcon");
+    const modalFsBtnText = document.getElementById("modalFsBtnText");
+    const floatingFullscreenControls = document.getElementById("floatingFullscreenControls");
+    const floatingPrevTrailerBtn = document.getElementById("floatingPrevTrailerBtn");
+    const floatingNextTrailerBtn = document.getElementById("floatingNextTrailerBtn");
+    const floatingExitFullscreenBtn = document.getElementById("floatingExitFullscreenBtn");
+
     const modalModeBadge = document.getElementById("modalModeBadge");
     const modalProjectTitle = document.getElementById("modalProjectTitle");
     const modalPlayerBackdrop = document.getElementById("modalPlayerBackdrop");
     const modalRealMediaContainer = document.getElementById("modalRealMediaContainer");
     const modalFooterDirector = document.getElementById("modalFooterDirector");
     const modalFooterDetails = document.getElementById("modalFooterDetails");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+    const modalNextBtnLabel = document.getElementById("modalNextBtnLabel");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalBottomCloseBtn = document.getElementById("modalBottomCloseBtn");
 
@@ -584,195 +687,217 @@
      * Updates the Fullscreen button label and icon based on current fullscreen state.
      */
     function syncFullscreenButtonState() {
-      const isFullscreen = Boolean(
+      const fsEl =
         document.fullscreenElement ||
         document.webkitFullscreenElement ||
-        document.msFullscreenElement
-      );
+        document.msFullscreenElement;
+      const isFullscreen = Boolean(fsEl) || isPageExpandedFallback;
+
       fullscreenEnterIcon.classList.toggle("hidden", isFullscreen);
       fullscreenExitIcon.classList.toggle("hidden", !isFullscreen);
       fullscreenToggleText.textContent = isFullscreen ? "Exit Fullscreen" : "Fullscreen";
       fullscreenToggleBtn.setAttribute("aria-pressed", String(isFullscreen));
+
+      // Sync modal cinema/fullscreen state if native fullscreen was exited via hardware back button
+      if (!fsEl && isModalCinemaExpanded) {
+        applyModalCinemaLayout(false);
+      }
     }
 
     /**
-     * Toggles browser fullscreen mode safely with vendor fallbacks.
+     * Applies or removes full-viewport cinema mode on the video stage with a guaranteed
+     * large touch-friendly Exit Fullscreen button for Android tablet Chrome browsers.
      */
-    async function toggleFullscreen() {
+    function applyModalCinemaLayout(expanded) {
+      isModalCinemaExpanded = expanded;
+
+      if (expanded) {
+        modalVideoStage.classList.remove("aspect-video", "max-h-[65vh]", "relative");
+        modalVideoStage.classList.add("fixed", "inset-0", "z-40", "w-screen", "h-dvh", "max-h-none");
+        floatingFullscreenControls.classList.remove("hidden");
+        floatingFullscreenControls.classList.add("flex");
+      } else {
+        modalVideoStage.classList.add("aspect-video", "max-h-[65vh]", "relative");
+        modalVideoStage.classList.remove("fixed", "inset-0", "z-40", "w-screen", "h-dvh", "max-h-none");
+        floatingFullscreenControls.classList.add("hidden");
+        floatingFullscreenControls.classList.remove("flex");
+      }
+
+      modalFsEnterIcon.classList.toggle("hidden", expanded);
+      modalFsExitIcon.classList.toggle("hidden", !expanded);
+      modalFsBtnText.textContent = expanded ? "Exit Fullscreen" : "Fullscreen";
+    }
+
+    /**
+     * Enters tablet-safe fullscreen on the controlled video stage wrapper (never inside the iframe)
+     * so the floating Exit Fullscreen button always remains visible and tappable.
+     */
+    async function enterModalFullscreen() {
+      applyModalCinemaLayout(true);
       try {
-        const isFullscreen = Boolean(
+        const fsEl =
           document.fullscreenElement ||
           document.webkitFullscreenElement ||
-          document.msFullscreenElement
-        );
-
-        if (!isFullscreen) {
-          const docEl = document.documentElement;
-          if (docEl.requestFullscreen) {
-            await docEl.requestFullscreen();
-          } else if (docEl.webkitRequestFullscreen) {
-            docEl.webkitRequestFullscreen();
-          } else if (docEl.msRequestFullscreen) {
-            docEl.msRequestFullscreen();
+          document.msFullscreenElement;
+        if (!fsEl) {
+          if (modalVideoStage.requestFullscreen) {
+            await modalVideoStage.requestFullscreen();
+          } else if (modalVideoStage.webkitRequestFullscreen) {
+            modalVideoStage.webkitRequestFullscreen();
           }
-        } else {
+        }
+      } catch (err) {
+        // Fallback viewport-fill cinema mode is already active if native requestFullscreen is blocked
+      }
+    }
+
+    /**
+     * Exits both native fullscreen (if active) and viewport-fill cinema mode cleanly.
+     */
+    async function exitModalFullscreen() {
+      applyModalCinemaLayout(false);
+      try {
+        const fsEl =
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.msFullscreenElement;
+        if (fsEl === modalVideoStage) {
           if (document.exitFullscreen) {
             await document.exitFullscreen();
           } else if (document.webkitExitFullscreen) {
             document.webkitExitFullscreen();
-          } else if (document.msExitFullscreen) {
-            document.msExitFullscreen();
           }
         }
       } catch (err) {
-        console.warn("Fullscreen request was blocked or unsupported in this frame:", err);
+        // Ignore if already exited
       }
     }
 
-    fullscreenToggleBtn.addEventListener("click", toggleFullscreen);
+    modalFullscreenBtn.addEventListener("click", () => {
+      if (isModalCinemaExpanded) {
+        exitModalFullscreen();
+      } else {
+        enterModalFullscreen();
+      }
+    });
+
+    floatingExitFullscreenBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      exitModalFullscreen();
+    });
+
+    /**
+     * Switches to the previous or next project trailer in the programme sequence.
+     */
+    function navigateModalTrailer(step) {
+      if (!activeModalProject) return;
+      const currentIdx = PROJECTS.findIndex((p) => p.id === activeModalProject.id);
+      if (currentIdx === -1) return;
+      const targetIdx = (currentIdx + step + PROJECTS.length) % PROJECTS.length;
+      openProjectModal(PROJECTS[targetIdx].id);
+    }
+
+    modalPrevBtn.addEventListener("click", () => navigateModalTrailer(-1));
+    modalNextBtn.addEventListener("click", () => navigateModalTrailer(1));
+    floatingPrevTrailerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navigateModalTrailer(-1);
+    });
+    floatingNextTrailerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navigateModalTrailer(1);
+    });
+
+    fullscreenToggleBtn.addEventListener("click", async () => {
+      const fsEl =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement;
+
+      if (fsEl || isPageExpandedFallback) {
+        isPageExpandedFallback = false;
+        syncFullscreenButtonState();
+        try {
+          if (fsEl) {
+            if (document.exitFullscreen) {
+              await document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            }
+          }
+        } catch (err) {
+          // Ignore if blocked by iframe permissions policy
+        }
+      } else {
+        try {
+          const docEl = document.documentElement;
+          if (document.fullscreenEnabled !== false && docEl.requestFullscreen) {
+            await docEl.requestFullscreen();
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          } else {
+            isPageExpandedFallback = true;
+            syncFullscreenButtonState();
+          }
+        } catch (err) {
+          // Graceful fallback when hosted inside a sandboxed iframe without allow="fullscreen"
+          isPageExpandedFallback = true;
+          syncFullscreenButtonState();
+        }
+      }
+    });
+
     document.addEventListener("fullscreenchange", syncFullscreenButtonState);
     document.addEventListener("webkitfullscreenchange", syncFullscreenButtonState);
 
     /**
-     * Renders all 6 competitive projects into the 3x2 gallery grid.
+     * Converts a Google Drive share URL or file ID into a clean /preview embed URL.
      */
-    function renderProjectsGrid() {
-      projectsGrid.innerHTML = PROJECTS.map((project) => {
-        const primaryStillUrl = project.stillId
-          ? `https://drive.google.com/thumbnail?id=${project.stillId}&sz=w1200`
-          : "";
-
-        return `
-          <article class="ink-card rounded-2xl bg-[#EFECE6] overflow-hidden flex flex-col justify-between">
-            <div>
-              <!-- 16:9 Still Image Container -->
-              <div
-                role="button"
-                tabindex="0"
-                data-action="open-video"
-                data-project-id="${project.id}"
-                aria-label="Play trailer for ${project.title}"
-                class="relative aspect-video w-full overflow-hidden border-b-[1.5px] border-[#1C1C1B] bg-[#E5E0D6] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1C1C1B]"
-              >
-                ${primaryStillUrl ? `
-                  <img
-                    src="${primaryStillUrl}"
-                    alt="${project.title} — VR still"
-                    loading="lazy"
-                    data-fallback-stage="0"
-                    onerror="handleStillFallback(this, '${project.stillId}')"
-                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <div class="hidden w-full h-full">
-                    ${generateBespokePlaceholderSVG(project)}
-                  </div>
-                ` : generateBespokePlaceholderSVG(project)}
-
-                <!-- Top-Left Programme Index Badge -->
-                <span
-                  class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 py-0.5 rounded-md text-xs font-black border border-[#1C1C1B] shadow-[2px_2px_0px_#1C1C1B]"
-                  style="background-color: ${project.accentColor}; color: #EFECE6;"
-                >
-                  ${project.index}
-                </span>
-
-                <!-- Top-Right Runtime Badge -->
-                <span class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-[#EFECE6]/95 text-[#1C1C1B] border border-[#1C1C1B]">
-                  ${project.runtime}
-                </span>
-
-                <!-- Play Overlay Pill (Visible on touch devices, elevated on hover) -->
-                <div class="absolute inset-0 bg-[#1C1C1B]/0 group-hover:bg-[#1C1C1B]/20 transition-colors flex items-end justify-end p-2.5 sm:p-3">
-                  <span class="px-3 py-1.5 rounded-full bg-[#EFECE6]/95 text-[#1C1C1B] border border-[#1C1C1B] shadow-[2px_2px_0px_#1C1C1B] text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    Play Trailer
-                  </span>
-                </div>
-              </div>
-
-              <!-- Card Text & Credits -->
-              <div class="p-4 sm:p-5 lg:p-6">
-                <div class="flex items-baseline justify-between gap-2 mb-1">
-                  <h3 class="text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-[#1C1C1B] leading-tight">
-                    ${project.title}
-                  </h3>
-                </div>
-
-                <p class="text-xs sm:text-sm font-bold text-[#1C1C1B] mb-0.5">
-                  ${project.directors}
-                </p>
-                <p class="text-[11px] sm:text-xs font-medium text-[#1C1C1B]/75 mb-3">
-                  ${project.production} • ${project.originEnglish}, ${project.year}
-                </p>
-
-                <p class="text-xs sm:text-sm leading-relaxed text-[#1C1C1B]/90">
-                  ${project.synopsis}
-                </p>
-              </div>
-            </div>
-
-            <!-- Card Action Footer -->
-            <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 pt-1">
-              <button
-                type="button"
-                data-action="open-video"
-                data-project-id="${project.id}"
-                data-mode="trailer"
-                class="ink-btn w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#1C1C1B] text-[#EFECE6] hover:bg-[#516638] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-                <span>Watch Trailer</span>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    /**
-     * Converts standard Google Drive share links into embeddable /preview URLs.
-     */
-    function buildEmbedUrl(url, driveId) {
-      if (driveId) {
-        return `https://drive.google.com/file/d/${driveId}/preview`;
+    function buildEmbedUrl(url, fileId) {
+      if (fileId) {
+        return `https://drive.google.com/file/d/${fileId}/preview`;
       }
-      if (!url) return null;
-      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      if (!url) return "";
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/file/d/${match[1]}/preview`;
       }
       return url;
     }
 
     /**
-     * Opens the trailer screening modal.
+     * Opens the trailer screening modal for the chosen competitive VR work.
      */
     function openProjectModal(projectId) {
-      const project = PROJECTS.find((item) => item.id === projectId);
+      const project = PROJECTS.find((p) => p.id === projectId);
       if (!project) return;
 
       activeModalProject = project;
-
-      modalProjectTitle.textContent = project.title;
-      modalFooterDirector.textContent = project.directors;
-      modalFooterDetails.textContent = ` • ${project.production} (${project.originEnglish}, ${project.year}, ${project.runtime})`;
-      modalPlayerBackdrop.innerHTML = generateBespokePlaceholderSVG(project);
-
       modalModeBadge.textContent = "TRAILER";
       modalModeBadge.style.backgroundColor = project.accentColor;
-      modalModeBadge.style.color = "#EFECE6";
+      modalModeBadge.style.color = "#1C1C1B";
+
+      modalProjectTitle.textContent = project.title;
+      modalPlayerBackdrop.style.backgroundColor = project.accentColor;
+      modalFooterDirector.textContent = project.directors;
+      modalFooterDetails.textContent = ` • ${project.production} • ${project.originEnglish}, ${project.year}, ${project.runtime}`;
+
+      // Update Next button label and accent color to preview the upcoming work
+      const currentIdx = PROJECTS.findIndex((p) => p.id === project.id);
+      const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+      modalNextBtnLabel.textContent = `Next: ${nextProject.title}`;
+      modalNextBtn.style.backgroundColor = nextProject.accentColor;
 
       const embedSrc = buildEmbedUrl(project.trailerUrl, project.trailerId);
       modalRealMediaContainer.classList.remove("hidden");
+      // Intentionally omit `allowfullscreen` on the iframe so Android Chrome cannot enter
+      // a locked native iframe fullscreen state without our floating Exit Fullscreen control.
       modalRealMediaContainer.innerHTML = `
         <iframe
           src="${embedSrc}"
           title="${project.title} — Official Trailer"
           class="w-full h-full border-0"
-          allow="autoplay; fullscreen"
-          allowfullscreen
+          allow="autoplay"
         ></iframe>
       `;
 
@@ -785,6 +910,9 @@
      * Closes the video modal and stops iframe playback.
      */
     function closeProjectModal() {
+      if (isModalCinemaExpanded) {
+        exitModalFullscreen();
+      }
       videoModal.classList.add("hidden");
       videoModal.classList.remove("flex");
       modalRealMediaContainer.innerHTML = "";
@@ -793,39 +921,138 @@
       activeModalProject = null;
     }
 
-    // Event Delegation for Project Grid Cards (Still image & Watch Trailer button)
-    projectsGrid.addEventListener("click", (event) => {
-      const trigger = event.target.closest("[data-action='open-video']");
-      if (!trigger) return;
-
-      const projectId = trigger.getAttribute("data-project-id");
-      openProjectModal(projectId);
-    });
-
-    // Keyboard support for card still images
-    projectsGrid.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      const trigger = event.target.closest("[data-action='open-video']");
-      if (!trigger || trigger.tagName === "BUTTON") return;
-
-      event.preventDefault();
-      const projectId = trigger.getAttribute("data-project-id");
-      openProjectModal(projectId);
-    });
-
-    // Modal Controls & Keyboard Accessibility
     closeModalBtn.addEventListener("click", closeProjectModal);
     modalBottomCloseBtn.addEventListener("click", closeProjectModal);
-
     videoModal.addEventListener("click", (event) => {
-      if (event.target === videoModal) {
+      if (event.target === videoModal && !isModalCinemaExpanded) {
         closeProjectModal();
       }
     });
 
+    /**
+     * Renders the 6 competitive VR works into the responsive 3-column gallery grid.
+     */
+    function renderProjectsGrid() {
+      projectsGrid.innerHTML = PROJECTS.map((project) => {
+        const stillSrc = project.stillId
+          ? `https://drive.google.com/thumbnail?id=${project.stillId}&sz=w1200`
+          : "";
+
+        return `
+          <article class="ink-card group flex flex-col bg-[#EFECE6] rounded-2xl overflow-hidden">
+            <!-- 16:9 Still Preview Frame (Clickable to open trailer) -->
+            <div
+              role="button"
+              tabindex="0"
+              aria-label="Play trailer for ${project.title}"
+              data-open-trailer="${project.id}"
+              class="relative aspect-video w-full bg-[#E5E0D6] border-b-[1.5px] border-[#1C1C1B] overflow-hidden cursor-pointer select-none"
+            >
+              ${
+                stillSrc
+                  ? `<img
+                      src="${stillSrc}"
+                      alt="${project.title} still"
+                      loading="lazy"
+                      data-fallback-stage="0"
+                      onerror="handleStillFallback(this, '${project.stillId}')"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />`
+                  : ""
+              }
+              <div class="${stillSrc ? "hidden " : ""}w-full h-full">
+                ${generateBespokePlaceholderSVG(project)}
+              </div>
+
+              <!-- Top Index & Runtime Pill -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                <span
+                  class="px-2.5 py-0.5 rounded-md text-xs font-black border border-[#1C1C1B] shadow-[2px_2px_0px_#1C1C1B]"
+                  style="background-color: ${project.accentColor}; color: #1C1C1B;"
+                >
+                  ${project.index}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#EFECE6]/95 text-[#1C1C1B] border border-[#1C1C1B] shadow-[2px_2px_0px_#1C1C1B]">
+                  ${project.runtime}
+                </span>
+              </div>
+
+              <!-- Touch-friendly Play Trailer Pill -->
+              <div class="absolute bottom-3 right-3 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#EFECE6]/95 text-[#1C1C1B] border-[1.5px] border-[#1C1C1B] shadow-[2px_2px_0px_#1C1C1B] group-hover:bg-[#1C1C1B] group-hover:text-[#EFECE6] transition-colors">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <span>Play Trailer</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body: Title, Credits, Synopsis & Action -->
+            <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black tracking-tight text-[#1C1C1B] leading-snug">
+                  ${project.title}
+                </h3>
+                <p class="mt-1 text-xs sm:text-sm font-bold text-[#1C1C1B]">
+                  ${project.directors}
+                  <span class="font-medium text-[#1C1C1B]/75">(${project.production})</span>
+                </p>
+                <p class="mt-0.5 text-xs font-semibold text-[#1C1C1B]/70">
+                  ${project.originEnglish}, ${project.year}, ${project.runtime}
+                </p>
+
+                <p class="mt-3 text-xs sm:text-sm leading-relaxed text-[#1C1C1B]/90">
+                  ${project.synopsis}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-[#1C1C1B]/15">
+                <button
+                  type="button"
+                  data-open-trailer="${project.id}"
+                  class="ink-btn w-full min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#E5E0D6] hover:bg-[#1C1C1B] hover:text-[#EFECE6] flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <span>Watch Trailer</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach click and keyboard listeners to every card thumbnail and Watch Trailer button
+      projectsGrid.querySelectorAll("[data-open-trailer]").forEach((el) => {
+        el.addEventListener("click", () => {
+          openProjectModal(el.getAttribute("data-open-trailer"));
+        });
+        if (el.getAttribute("role") === "button") {
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openProjectModal(el.getAttribute("data-open-trailer"));
+            }
+          });
+        }
+      });
+    }
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !videoModal.classList.contains("hidden")) {
-        closeProjectModal();
+      if (event.key === "Escape") {
+        if (isModalCinemaExpanded) {
+          exitModalFullscreen();
+        } else if (!videoModal.classList.contains("hidden")) {
+          closeProjectModal();
+        }
+      } else if (!videoModal.classList.contains("hidden")) {
+        if (event.key === "ArrowRight") {
+          navigateModalTrailer(1);
+        } else if (event.key === "ArrowLeft") {
+          navigateModalTrailer(-1);
+        }
       }
     });
 
